@@ -9,7 +9,7 @@ class FlutterRunProcessHandler {
   static const String RESET_COLOUR = "\u001b[33;0m";
 
   static RegExp _observatoryDebuggerUriRegex = RegExp(
-      r"observatory debugger .*[:]? (http[s]?:.*\/).*",
+      r"(?:observatory debugger|(?:Dart )?VM [Ss]ervice.*available) .*[:]? (http[s]?:.*\/).*",
       caseSensitive: false,
       multiLine: false);
 
@@ -99,7 +99,7 @@ class FlutterRunProcessHandler {
         _runningProcess.stderr.transform(utf8.decoder).asBroadcastStream();
 
     _openSubscriptions.add(_processStdoutStream.listen((data) {
-      stdout.writeln(">> " + data);
+      stdout.write(data);
     }));
     _openSubscriptions.add(_processStderrStream.listen((events) async {
       stderr
