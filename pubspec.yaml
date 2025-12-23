@@ -16,7 +16,7 @@ dependencies:
 #    path: /Users/richard/projects/dart/ogurets
   flutter_driver:
     sdk: flutter
-  logging: ^0.11.3+2
+  logging: ^1.0.0
   image: ^4.1.7
 
 dev_dependencies:
