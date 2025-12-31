@@ -131,6 +131,28 @@ class FlutterOgurets {
     return c.future;
   }
 
+  Future reconnect() async {
+    // if we have an open driver, close it as a restart will kill it
+    if (_driver != null) {
+      _log.info("Closing driver");
+      await _driver!.close();
+    }
+
+    _log.info("Reconnecting driver at $_port...");
+    var c = Completer();
+
+    // now wait for 2 seconds and then reconnect - not waiting causes it to fail
+    Timer(Duration(milliseconds: _waitDelayAfterRestartInMilliseconds), () {
+      FlutterDriver.connect(dartVmServiceUrl: _port).then((_d) {
+        this._driver = _d;
+        c.complete();
+        _log.info("Reconnected driver");
+      }).catchError((e, s) => c.completeError(e, s));
+    });
+
+    return c.future;
+  }
+
   Future quit() async {
     // if we have an open driver, close it as a restart will kill it
     if (_driver != null) {
