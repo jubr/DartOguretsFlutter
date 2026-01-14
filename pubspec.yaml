@@ -1,7 +1,7 @@
 name: ogurets_flutter
 description:
   This package extends the Cucumber based Ogurets package to allow to support Flutter.
-version: 2.0.0
+version: 2.0.1
 authors:
   - Irina Southwell <irinasouthwell@gmail.com>
   - Richard Vowles <richard@bluetrainsoftware.com>
