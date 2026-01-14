@@ -50,6 +50,14 @@ class FlutterOgurets {
       _canReset = true;
     }
 
+    // Override driver logging before connection
+    driverLog = (String source, String message) {
+      if (message.contains('is taking a long time to complete')) {
+        return;
+      }
+      _log.finer('[$source] $message');
+    };
+
     _driver = await FlutterDriver.connect(dartVmServiceUrl: _port);
   }
 
