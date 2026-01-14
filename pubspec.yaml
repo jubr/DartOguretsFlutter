@@ -11,9 +11,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  ogurets: ^3.1.6
-#  ogurets:
-#    path: /Users/richard/projects/dart/ogurets
+  ogurets:
+    version: ^4.0.7
+    git:
+      url: git@github.com:jubr/DartOgurets.git
   flutter_driver:
     sdk: flutter
   logging: ^1.0.0
